@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Our 5-Year Fairytale ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #f9c5d1, #ffd6e0);
+  text-align: center;
+  color: #4a0033;
+  overflow-x: hidden;
+}
+
+/* Floating hearts animation */
+.heart {
+  position: fixed;
+  color: rgba(255, 77, 109, 0.6);
+  animation: float 7s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(100vh); opacity: 1;}
+  100% {transform: translateY(-10vh); opacity: 0;}
+}
+
+.container {
+  background: rgba(255,255,255,0.3);
+  backdrop-filter: blur(12px);
+  padding: 40px;
+  border-radius: 25px;
+  max-width: 700px;
+  margin: 60px auto;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  color: #b2004c;
+}
+
+button {
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #e6004c;
+  transform: scale(1.05);
+}
+
+input, textarea {
+  width: 90%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 15px;
+  border: none;
+}
+
+.hidden {
+  display: none;
+}
+
+.balloon {
+  font-size: 100px;
+  cursor: pointer;
+  animation: bounce 1s infinite alternate;
+}
+
+@keyframes bounce {
+  from {transform: translateY(0);}
+  to {transform: translateY(-20px);}
+}
+
+.final-img {
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  width: 320px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating hearts -->
+<script>
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 7000);
+}, 500);
+</script>
+
+<!-- QUIZ -->
+<div class="container" id="quiz">
+<h2>💌 Our 5-Year Fairytale Quiz 💌</h2>
+<p>Answer with love… your smile is required 😌</p>
+
+<p><b>1.</b> During our first fight, what were you thinking?</p>
+<input>
+
+<p><b>2.</b> If our relationship was a movie, what genre + title would it have?</p>
+<textarea></textarea>
+
+<p><b>3.</b> What is one habit of mine that secretly melts your heart?</p>
+<textarea></textarea>
+
+<p><b>4.</b> Describe me in only 3 emojis:</p>
+<input>
+
+<p><b>5.</b> Complete this: "After 5 years with you, I’ve learned that ______."</p>
+<textarea></textarea>
+
+<p><b>6.</b> When we're 80, what will we still argue about?</p>
+<textarea></textarea>
+
+<p><b>7.</b> If you had to fall in love again, which version of me would you choose?</p>
+<input>
+
+<button onclick="validateAndContinue()">Unlock Surprise ❤️</button>
+</div>
+
+<!-- Typing animation -->
+<div class="container hidden" id="typingPage">
+<h2>Reading your answers carefully... ❤️</h2>
+<p>Typing...</p>
+</div>
+
+<!-- Balloon -->
+<div class="container hidden" id="balloonPage">
+<h2>🎉 CONGRATULATIONS! 🎉</h2>
+<p>You’ve unlocked the Grand Prize</p>
+<div class="balloon" onclick="popBalloon()">🎈</div>
+</div>
+
+<!-- Final Reveal -->
+<div class="container hidden" id="finalPage">
+<h2>After 5 beautiful years...</h2>
+
+<img src="https://drive.google.com/uc?export=view&id=1CiFWpKEuP9V6l9plWfvDovtISSeCYj42" class="final-img">
+
+<h1 style="font-family:'Playfair Display', serif;">Will you still be my Valentine? ❤️</h1>
+
+<h3>"I achieved you."</h3>
+
+<p style="font-weight:bold; margin-top:25px;">Valid for: Forever ♾️</p>
+</div>
+
+<script>
+function validateAndContinue() {
+  const inputs = document.querySelectorAll("input, textarea");
+  for (let input of inputs) {
+    if (!input.value.trim()) {
+      alert("Answer everything first 😌❤️");
+      return;
+    }
+  }
+
+  document.getElementById("quiz").classList.add("hidden");
+  document.getElementById("typingPage").classList.remove("hidden");
+
+  setTimeout(() => {
+    document.getElementById("typingPage").classList.add("hidden");
+    showBalloon();
+  }, 2500);
+}
+
+function showBalloon() {
+  document.getElementById("balloonPage").classList.remove("hidden");
+  const audio = new Audio("https://www.soundjay.com/misc/sounds/drum-roll-1.mp3");
+  audio.play();
+}
+
+function popBalloon() {
+  document.getElementById("balloonPage").classList.add("hidden");
+  document.getElementById("finalPage").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
